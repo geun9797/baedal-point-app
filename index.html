@@ -43,12 +43,16 @@ body.subpage>.app>.header{display:none}.topline{position:relative;padding-right:
 .v54-split-clock{text-align:center;font-size:clamp(22px,5.5vw,34px);font-weight:550;font-variant-numeric:tabular-nums;color:#61758b;line-height:1.25;margin:2px 0 6px}
 .v54-split-clock[hidden]{display:none!important}
 .v52-clock.v54-hour{font-size:clamp(32px,8vw,56px)}
-.v54-lap-scroll{max-height:288px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.v54-lap-scroll{max-height:192px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #v53TimerPanel .v52-laps th,#v53TimerPanel .v52-laps td{height:32px;line-height:18px;padding:0 2px;box-sizing:border-box}
 #v53TimerPanel .v52-laps th{position:sticky;top:0;z-index:1;background:#e8f0f8}
 .v54-new-lap{animation:v54-lap-in .22s ease-out}@keyframes v54-lap-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.v54-new-lap{animation:none}}
 .v54-more-history>summary{cursor:pointer;list-style:none;text-align:center;color:#365d87;font-weight:700;padding:9px 4px;border:1px solid #dce3eb;border-radius:8px;margin-top:6px;background:#f5f8fb}.v54-more-history>summary::-webkit-details-marker{display:none}.v54-more-history>summary:after{content:' ▾'}.v54-more-history[open]>summary:after{content:' ▴'}
+</style><style id="v55-scroll-layout">
+#v19ExerciseOptions{display:flex!important;flex-direction:column!important;gap:6px!important;max-height:204px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;margin-top:6px;}
+#v19ExerciseOptions>button{flex:0 0 36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;box-sizing:border-box!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#v54LapScroll{max-height:192px!important;overflow-y:auto!important;touch-action:pan-y;}
 </style></head><body><div class="app">
 <header class="header"><div class="eyebrow">PERSONAL LIFE ORGANIZER</div><h1>나의 생활 관리</h1><p>매일 필요한 것들을 한곳에서, 차분하게 관리해요.</p></header>
 <main id="home">
