@@ -43,7 +43,7 @@ body.subpage>.app>.header{display:none}.topline{position:relative;padding-right:
 .v54-split-clock{text-align:center;font-size:clamp(22px,5.5vw,34px);font-weight:550;font-variant-numeric:tabular-nums;color:#61758b;line-height:1.25;margin:2px 0 6px}
 .v54-split-clock[hidden]{display:none!important}
 .v52-clock.v54-hour{font-size:clamp(32px,8vw,56px)}
-.v54-lap-scroll{max-height:192px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.v54-lap-scroll{max-height:160px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #v53TimerPanel .v52-laps th,#v53TimerPanel .v52-laps td{height:32px;line-height:18px;padding:0 2px;box-sizing:border-box}
 #v53TimerPanel .v52-laps th{position:sticky;top:0;z-index:1;background:#e8f0f8}
 .v54-new-lap{animation:v54-lap-in .22s ease-out}@keyframes v54-lap-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
@@ -52,8 +52,8 @@ body.subpage>.app>.header{display:none}.topline{position:relative;padding-right:
 </style><style id="v55-scroll-layout">
 #v19ExerciseOptions{display:flex!important;flex-direction:column!important;gap:6px!important;max-height:204px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;margin-top:6px;}
 #v19ExerciseOptions>button{flex:0 0 36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;box-sizing:border-box!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#v54LapScroll{max-height:192px!important;overflow-y:auto!important;touch-action:pan-y;}
-</style><style id="v56-rest-layout">#workTrain .timer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}#workTrain .timer-buttons button,#workTrain .timer-buttons #stopRest{min-height:34px;min-width:0;padding:6px 10px;font-size:14px;line-height:1.2;border-radius:9px}#workTrain #timerMessage{font-size:11px;text-align:center;color:#536b83}#workTrain #timerMessage:empty{display:none}#workTrain .v52-countdown{margin:4px 0}</style></head><body><div class="app">
+#v54LapScroll{max-height:160px!important;overflow-y:auto!important;touch-action:pan-y;}
+</style><style id="v56-rest-layout">#workTrain .timer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}#workTrain .timer-buttons button,#workTrain .timer-buttons #stopRest{min-height:34px;min-width:0;padding:6px 10px;font-size:14px;line-height:1.2;border-radius:9px}#workTrain #timerMessage{font-size:11px;text-align:center;color:#536b83}#workTrain #timerMessage:empty{display:none}#workTrain .v52-countdown{margin:4px 0}</style><style id="v59-timer-spacing">#v53TimerPanel{margin-top:5px!important;padding-top:5px!important}#v53TimerPanel .v52-stopwatch{padding-top:0!important}#v53TimerPanel .v52-clock{margin-top:0!important}</style></head><body><div class="app">
 <header class="header"><div class="eyebrow">PERSONAL LIFE ORGANIZER</div><h1>나의 생활 관리</h1><p>매일 필요한 것들을 한곳에서, 차분하게 관리해요.</p></header>
 <main id="home">
 <section class="week-summary" aria-label="이번 주 요약"><div class="quick-title">이번 주 한눈에 보기</div><div id="weekSummaryStats" class="week-stats"></div><div id="weekSummaryRange" class="week-range"></div></section>
@@ -941,7 +941,7 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
  function addSet(ei,drop){const ex=currentSession.exercises[ei],sets=ex.sets,last=sets[sets.length-1],prev=sets.length>1?sets[sets.length-2]:null;if(last&&!validateStoredRpe(last.rpe))return;if(drop&&last&&!String(last.rest??'').trim())last.rest='10';if(last&&prev){if(!String(last.rest??'').trim())last.rest=prev.rest??'';if(!String(last.rpe??'').trim())last.rpe=prev.rpe??''}sets.push({weight:'',reps:'',reps2:'',rpe:'',rest:'',...(drop?{kind:'drop'}:{})});renderTodayExercises()}
  function validateStoredRpe(v){return v===''||v==null||(Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=10)}
  $('todayExercises')?.addEventListener('change',e=>{const t=e.target;if(t.dataset.setField==='rpe'&&!validateRpe(t)){t.value='';currentSession.exercises[+t.dataset.ei].sets[+t.dataset.si].rpe='';return}if(t.dataset.setField==='rest'){const raw=String(t.value).trim();if(raw){const n=Number(raw);if(Number.isFinite(n)&&n>=0){const sec=Math.floor(n)*60+Math.round((n-Math.floor(n))*10)*10;currentSession.exercises[+t.dataset.ei].sets[+t.dataset.si].rest=String(sec)}}}});
- $('todayExercises')?.addEventListener('click',e=>{const a=e.target.closest('[data-add-set]'),d=e.target.closest('[data-drop-set]'),c=e.target.closest('[data-copy-set]'),r=e.target.closest('[data-remove-ex]'),q=e.target.closest('[data-quick-add-ex]');if(q){e.preventDefault();e.stopImmediatePropagation();$('v19ExercisePicker')?.scrollIntoView({behavior:'smooth',block:'center'});$('v19ExerciseSearch')?.focus();return}if(!a&&!d&&!c&&!r)return;e.preventDefault();e.stopImmediatePropagation();if(a)addSet(+a.dataset.addSet,false);if(d)addSet(+d.dataset.dropSet,true);if(c){const ex=currentSession.exercises[+c.dataset.copySet],last=ex.sets[ex.sets.length-1];if(last)ex.sets.push({...last,kind:undefined});renderTodayExercises()}if(r){currentSession.exercises.splice(+r.dataset.removeEx,1);renderTodayExercises()}},true);
+ $('todayExercises')?.addEventListener('click',e=>{const a=e.target.closest('[data-add-set]'),d=e.target.closest('[data-drop-set]'),c=e.target.closest('[data-copy-set]'),r=e.target.closest('[data-remove-ex]'),q=e.target.closest('[data-quick-add-ex]');if(q){e.preventDefault();e.stopImmediatePropagation();const search=$('v19ExerciseSearch');if(search)search.value='';window.drawLibrary?.();const options=$('v19ExerciseOptions');if(options)options.scrollTop=0;$('v19ExercisePicker')?.scrollIntoView({behavior:'smooth',block:'center'});search?.focus({preventScroll:true});return}if(!a&&!d&&!c&&!r)return;e.preventDefault();e.stopImmediatePropagation();if(a)addSet(+a.dataset.addSet,false);if(d)addSet(+d.dataset.dropSet,true);if(c){const ex=currentSession.exercises[+c.dataset.copySet],last=ex.sets[ex.sets.length-1];if(last)ex.sets.push({...last,kind:undefined});renderTodayExercises()}if(r){currentSession.exercises.splice(+r.dataset.removeEx,1);renderTodayExercises()}},true);
  // Save total elapsed time in seconds with the workout.
  $('saveWorkout').onclick=function(){if(!currentSession||!currentSession.exercises.length){alert('운동 종목을 하나 이상 추가해 주세요.');return}for(const ex of currentSession.exercises)for(const st of ex.sets){if(!validateStoredRpe(st.rpe)){alert('RPE 범위가 잘못 입력되었습니다. 0~10.0 사이로 입력해 주세요.');return}}currentSession.notes=$('sessionNotes').value.trim();currentSession.finishedAt=Date.now();currentSession.durationSeconds=currentSession.startedAt?Math.max(0,Math.floor((currentSession.finishedAt-currentSession.startedAt)/1000)):finishTotal();finishTotal();currentSession.savedAt=Date.now();data.workouts.push(currentSession);save();currentSession=null;active.classList.add('hidden');selectedParts.clear();document.querySelectorAll('.part-chip').forEach(x=>x.classList.remove('selected'));renderWorkoutHistory();alert('오늘 운동을 저장했어요. 총 운동 시간도 함께 저장했습니다.')};
  const oldCancel=$('cancelWorkout').onclick;$('cancelWorkout').onclick=function(){if(confirm('작성 중인 운동을 취소할까요?')){finishTotal();currentSession=null;active.classList.add('hidden')}};
@@ -1321,6 +1321,20 @@ function v57DueStatus(date){const days=Math.round((Date.parse(date+'T00:00:00Z')
  enhance(document.getElementById('todoDate'));
  const old=window.openV46Task;window.openV46Task=function(t){old(t);const dialogs=document.querySelectorAll('dialog.v46-dialog');enhance(dialogs[dialogs.length-1]?.querySelector('input[name="date"]'));};
  renderTodos();
+})();
+
+
+/* v59: dismiss inactive set-entry keyboard, without clearing entered data. */
+(function(){
+ const root=document.getElementById('todayExercises');
+ const selector='input[data-set-field]';
+ let timeout=null, field=null;
+ const clear=()=>{clearTimeout(timeout);timeout=null;field=null;};
+ function arm(){const active=document.activeElement;if(!active?.matches(selector)||!root.contains(active)){clear();return;}clearTimeout(timeout);field=active;timeout=setTimeout(()=>{const target=field;clear();if(target?.isConnected&&document.activeElement===target)target.blur();},20000);}
+ root.addEventListener('focusin',arm);
+ root.addEventListener('focusout',clear);
+ for(const event of ['input','keydown','pointerdown','pointermove','touchstart','touchmove','wheel'])document.addEventListener(event,()=>{if(document.activeElement?.matches(selector)&&root.contains(document.activeElement))arm();},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.activeElement?.matches(selector))arm();});
 })();
 
 </script></body></html>
